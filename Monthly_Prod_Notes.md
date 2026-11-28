@@ -1,7 +1,7 @@
 # We Love Movies
 
 ## Monthly Render DB Refresh Runbook
-Last updated: 2026-10-24
+Last updated: 2026-11-28
 
 ### Scope
 This runbook covers the monthly production refresh when Render free-tier Postgres is recreated, then migrations/seeds are reapplied, and both services are redeployed.
@@ -28,9 +28,9 @@ This runbook covers the monthly production refresh when Render free-tier Postgre
    encrypted credential record and refresh history.
 
 ### Services
-- Front-end: [kernel528-welovemovies-dashboard](https://kernel528-welovemovies-dashboard.onrender.com/)
+- Front-end: [kernel528-welovemovies-frontend](https://kernel528-welovemovies-dashboard.onrender.com/)
 - Back-end: [kernel528-WeLoveMovies-back-end](https://dashboard.render.com/web/srv-cu60jl56l47c73btmg3g)
-- Database: [kernel528-welovemovies-pg18](https://dashboard.render.com/d/dpg-dbed893rjlhs73faub1g-a)
+- Database: [kernel528-welovemovies-pg18](https://dashboard.render.com/d/dpg-dc5i964ipgvc73cfloe0-a)
 
 ## Quick Monthly Refresh Checklist
 
@@ -180,3 +180,25 @@ activation instructions.
   `dep-dbegokjncjis73e6tg2g`; dashboard commit
   `ef525f0bc4dfcc49642add0b6bb6aa2ec979cab0`, deploy
   `dep-dbegnh0ae00c73d3l010`. Both services live and public smoke checks passed.
+
+- November 2026: PostgreSQL 18 replacement `dpg-dc5i964ipgvc73cfloe0-a`
+  created in Ohio on the free plan; expires `2026-12-28T18:59:36Z`.
+  Development reseeded and backend tests passed (19/19). Production initialized
+  with 5 migrations and 6 seed files. Counts verified: 16 movies, 3 theaters,
+  112 reviews, 7 critics, and 48 movie-theater links.
+  Local and Render production connection settings updated; encrypted credentials
+  saved locally. Backend remains release `3.0.6`.
+  Backend commit `083c9584c9b11a4fc2a3802826728e87c6575627`, deployment
+  `dep-dc5jdguc6qcc7399tg40`, live at `2026-11-28T20:17:36Z`.
+  Frontend commit `c7df567d29c8326f9ac558d8391e579f3ea3d0d6`, deployment
+  `dep-dc5jmud6e07s73b1f2i0`, live at `2026-11-28T20:37:29Z`.
+  Static site `srv-d9safc1t0dsc73bc7gsg` renamed to
+  `kernel528-welovemovies-frontend`; public URL remains
+  `https://kernel528-welovemovies-dashboard.onrender.com`.
+  User confirmed deletion of the legacy frontend web service.
+  API smoke tests, title-based poster URL checks, frontend root and `/movies`
+  checks, and browser validation passed. Reviewed log excerpt showed no database
+  errors or 5xx responses; expected smoke-test and favicon 404s were non-blocking.
+  Recovery baseline: retain the above application commits and replacement DB.
+  The deleted October DB cannot be used for rollback; database recovery requires
+  recreating and reseeding if the replacement is unavailable.
