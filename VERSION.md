@@ -50,3 +50,4 @@
 * Unreleased 3.0.0 - Upgrade to Express 5 with named nested wildcard routes and JSON 404 regression coverage. Prepared 2026-09-27.
 * 3.0.5 - Security patch: Node.js 22.23.4 and dependency updates.  2026-10-24
 * 3.0.6 - Monthly Render PostgreSQL 18.6 refresh and reseed.  2026-10-24
+* 3.0.7 - November Render refresh release; correct production PostgreSQL banner to 18.7.  2026-11-28
